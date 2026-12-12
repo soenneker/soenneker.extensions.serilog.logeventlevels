@@ -19,16 +19,8 @@ public static class LogEventLevelsExtension
     /// </returns>
     public static LogLevel ToMicrosoftLogLevel(this LogEventLevel value)
     {
-        return value switch
-        {
-            LogEventLevel.Verbose => LogLevel.Trace,
-            LogEventLevel.Debug => LogLevel.Debug,
-            LogEventLevel.Information => LogLevel.Information,
-            LogEventLevel.Warning => LogLevel.Warning,
-            LogEventLevel.Error => LogLevel.Error,
-            LogEventLevel.Fatal => LogLevel.Critical,
-            _ => LogLevel.None
-        };
+        // Both enums assign 0 through 5 in ascending severity order.
+        return (uint)value <= (uint)LogEventLevel.Fatal ? (LogLevel)value : LogLevel.None;
     }
 
     /// <summary>
