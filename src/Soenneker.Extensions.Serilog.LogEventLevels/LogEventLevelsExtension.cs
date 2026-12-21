@@ -44,6 +44,10 @@ public static class LogEventLevelsExtension
 
     private static string FormatUnknownLevel(LogEventLevel level)
     {
+        // Undefined nonnegative levels have only decimal digits.
+        if ((int)level >= 0)
+            return ((int)level).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
         Span<char> buffer = stackalloc char[32];
         if (!Enum.TryFormat(level, buffer, out int charsWritten))
             return string.Empty;
