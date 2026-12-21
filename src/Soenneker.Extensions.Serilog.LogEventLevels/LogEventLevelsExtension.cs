@@ -45,7 +45,7 @@ public static class LogEventLevelsExtension
     private static string FormatUnknownLevel(LogEventLevel level)
     {
         // Undefined nonnegative levels have only decimal digits.
-        if ((int)level >= 0)
+        if ((int)level >= 0 || System.Globalization.NumberFormatInfo.CurrentInfo.NegativeSign == "-")
             return ((int)level).ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         Span<char> buffer = stackalloc char[32];

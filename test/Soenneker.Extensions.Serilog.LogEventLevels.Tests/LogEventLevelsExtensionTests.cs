@@ -24,4 +24,23 @@ public class LogEventLevelsExtensionTests : HostedUnitTest
                 throw new System.InvalidOperationException();
         }
     }
+
+    [Test]
+    public void Undefined_negative_level_keeps_custom_sign_formatting()
+    {
+        var original = System.Globalization.CultureInfo.CurrentCulture;
+        var custom = (System.Globalization.CultureInfo)original.Clone();
+        custom.NumberFormat.NegativeSign = "minus";
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = custom;
+            var level = (global::Serilog.Events.LogEventLevel)(-7);
+            if (level.ToShortLevelPrefix() != level.ToString().ToUpperInvariant())
+                throw new System.InvalidOperationException("The custom negative sign was lost.");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = original;
+        }
+    }
 }
